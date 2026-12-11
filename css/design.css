@@ -8075,9 +8075,7 @@ body.app-page:not(.dashboard-page) .main-content.feature-page .help-intro {
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgba(8, 18, 38, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background:transparent;
 }
 
 .ak-confirm-modal[hidden] {
