@@ -723,16 +723,48 @@ document.addEventListener("click", async (event) => {
     }
 }, true);
 
-if (document.body.classList.contains("app-page")) {
-    const isSubpage = window.location.pathname.includes("/Pages/");
-    const guardPath = isSubpage
-        ? "../modules/auth/route-guard.js"
-        : "./modules/auth/route-guard.js";
+if (document.body.classList.contains("app-page") && sharedScriptUrl) {
+    const loginUrl = new URL("./login.html", sharedScriptUrl).href;
+    const verifyUrl = new URL("./signup.html?signup=verify", sharedScriptUrl).href;
 
-    import(guardPath)
-        .then(({ protectAppPage }) => protectAppPage())
+    Promise.all([
+        import(new URL("./firebase-config.js", sharedScriptUrl).href),
+        import("https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js"),
+        import(new URL("./modules/student/student-information.js", sharedScriptUrl).href)
+    ])
+        .then(async ([{ auth }, { onAuthStateChanged, reload }, { hasCompleteStudentInformation }]) => {
+            if (typeof auth.authStateReady === "function") {
+                await auth.authStateReady();
+            }
+
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) {
+                    window.location.replace(loginUrl);
+                    return;
+                }
+
+                try {
+                    if (!user.emailVerified) {
+                        await reload(user);
+                    }
+                    const complete = await hasCompleteStudentInformation(user);
+                    if (!user.emailVerified || !complete) {
+                        window.location.replace(verifyUrl);
+                        return;
+                    }
+                    document.body.classList.add("auth-ready");
+                } catch (error) {
+                    console.error("Auth check error:", error);
+                    if (auth.currentUser) {
+                        document.body.classList.add("auth-ready");
+                    } else {
+                        window.location.replace(loginUrl);
+                    }
+                }
+            });
+        })
         .catch((error) => {
-            console.error("Failed to load route guard:", error);
-            window.location.replace(isSubpage ? "../login.html" : "login.html");
+            console.error("Route guard initialization error:", error);
+            document.body.classList.add("auth-ready");
         });
 }
