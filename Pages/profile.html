@@ -122,7 +122,7 @@
             <div class="header-actions">
 
                 <div class="profile-button" aria-hidden="true">
-                    <img data-user-avatar data-fallback-avatar="../Icons/user.png" src="../Icons/profile_icon_default.webp" alt="">
+                    <img data-user-avatar data-fallback-avatar="../Icons/profile_icon_default.webp" src="../Icons/profile_icon_default.webp" alt="">
                 </div>
             </div>
 
@@ -130,7 +130,7 @@
 
         <section class="ap-profile-overview" aria-labelledby="profile-name">
             <div class="ap-avatar-wrap">
-                <img class="ap-avatar" data-user-avatar data-fallback-avatar="../Icons/user.png"
+                <img class="ap-avatar" data-user-avatar data-fallback-avatar="../Icons/profile_icon_default.webp"
                     src="../Icons/profile_icon_default.webp" alt="Profile photo">
             </div>
             <div class="ap-profile-identity">
@@ -318,7 +318,7 @@
     }
 
     function applyAvatar(avatarId = currentProfile.avatarId) {
-        const fallback = "../Icons/user.png";
+        const fallback = "../Icons/profile_icon_default.webp";
         const avatarURL = getProfileAvatarUrl(avatarId);
         document.querySelectorAll("[data-user-avatar]").forEach((image) => {
             image.onerror = () => {
