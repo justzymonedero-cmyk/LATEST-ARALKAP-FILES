@@ -8149,5 +8149,15 @@ body.app-page[data-theme="dark"] .ak-confirm-card {
   transform: translateY(-1px);
 }
 
+body.app-page:not(.auth-ready) {
+  visibility: hidden;
+  opacity: 0;
+}
+
+body.app-page.auth-ready {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.15s ease;
+}
 
 /*END*/

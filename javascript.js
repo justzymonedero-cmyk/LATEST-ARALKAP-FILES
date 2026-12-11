@@ -722,3 +722,17 @@ document.addEventListener("click", async (event) => {
         delete logoutBtn.dataset.confirmedSignout;
     }
 }, true);
+
+if (document.body.classList.contains("app-page")) {
+    const isSubpage = window.location.pathname.includes("/Pages/");
+    const guardPath = isSubpage
+        ? "../modules/auth/route-guard.js"
+        : "./modules/auth/route-guard.js";
+
+    import(guardPath)
+        .then(({ protectAppPage }) => protectAppPage())
+        .catch((error) => {
+            console.error("Failed to load route guard:", error);
+            window.location.replace(isSubpage ? "../login.html" : "login.html");
+        });
+}
