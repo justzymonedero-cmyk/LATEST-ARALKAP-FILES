@@ -635,3 +635,90 @@ document.addEventListener('DOMContentLoaded', () => {
   scrollTargets.forEach((el) => observer.observe(el));
 });
 
+window.askConfirmation = function ({
+    title = "Are you sure?",
+    message = "This action cannot be undone.",
+    confirmText = "Confirm",
+    cancelText = "Cancel",
+    variant = "danger"
+} = {}) {
+    return new Promise((resolve) => {
+        let modal = document.getElementById("ak-confirm-modal");
+        if (!modal) {
+            modal = document.createElement("div");
+            modal.id = "ak-confirm-modal";
+            modal.className = "ak-confirm-modal";
+            modal.hidden = true;
+            modal.innerHTML = `
+                <div class="ak-confirm-card" role="dialog" aria-modal="true" aria-labelledby="ak-confirm-title">
+                    <h3 id="ak-confirm-title"></h3>
+                    <p id="ak-confirm-message"></p>
+                    <div class="ak-confirm-actions">
+                        <button type="button" class="ak-confirm-cancel"></button>
+                        <button type="button" class="ak-confirm-accept"></button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        const titleEl = modal.querySelector("#ak-confirm-title");
+        const messageEl = modal.querySelector("#ak-confirm-message");
+        const cancelBtn = modal.querySelector(".ak-confirm-cancel");
+        const acceptBtn = modal.querySelector(".ak-confirm-accept");
+
+        titleEl.textContent = title;
+        messageEl.textContent = message;
+        cancelBtn.textContent = cancelText;
+        acceptBtn.textContent = confirmText;
+        acceptBtn.classList.toggle("is-primary", variant === "primary");
+
+        modal.hidden = false;
+        acceptBtn.focus();
+
+        const cleanup = (result) => {
+            modal.hidden = true;
+            cancelBtn.removeEventListener("click", onCancel);
+            acceptBtn.removeEventListener("click", onAccept);
+            modal.removeEventListener("click", onBackdrop);
+            document.removeEventListener("keydown", onKeydown);
+            resolve(result);
+        };
+
+        const onCancel = () => cleanup(false);
+        const onAccept = () => cleanup(true);
+        const onBackdrop = (e) => {
+            if (e.target === modal) cleanup(false);
+        };
+        const onKeydown = (e) => {
+            if (e.key === "Escape") cleanup(false);
+        };
+
+        cancelBtn.addEventListener("click", onCancel);
+        acceptBtn.addEventListener("click", onAccept);
+        modal.addEventListener("click", onBackdrop);
+        document.addEventListener("keydown", onKeydown);
+    });
+};
+
+document.addEventListener("click", async (event) => {
+    const logoutBtn = event.target.closest("[data-account-signout], .logout-button, #settings-signout");
+    if (!logoutBtn || logoutBtn.dataset.confirmedSignout === "true") return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const confirmed = await window.askConfirmation({
+        title: "Log out of AralKap?",
+        message: "You will be signed out of your student space on this device.",
+        confirmText: "Log out",
+        cancelText: "Stay signed in",
+        variant: "danger"
+    });
+
+    if (confirmed) {
+        logoutBtn.dataset.confirmedSignout = "true";
+        logoutBtn.click();
+        delete logoutBtn.dataset.confirmedSignout;
+    }
+}, true);

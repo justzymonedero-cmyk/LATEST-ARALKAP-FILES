@@ -701,10 +701,22 @@
                 }
 
                 const deleteButton = item.querySelector(".delete-tx-btn");
-                if (deleteButton) deleteButton.addEventListener("click", async () => {
-                    await deleteDoc(doc(db, "users", currentUser.uid, "transactions", tx.id));
-                    await loadTransactions();
-                });
+                    if (deleteButton) {
+                        deleteButton.addEventListener("click", async () => {
+                            const confirmed = await window.askConfirmation({
+                                title: "Delete allowance entry?",
+                                message: `Remove "${tx.name}" (${formatCurrency(Number(tx.amount || 0))}) from your Baon Tracker? This will recalculate your remaining balance.`,
+                                confirmText: "Delete entry",
+                                cancelText: "Keep entry"
+                            });
+                            if (!confirmed) return;
+
+                            deleteButton.disabled = true;
+                            await deleteDoc(doc(db, "users", currentUser.uid, "transactions", tx.id));
+                            await loadTransactions();
+                        });
+                    }
+
 
                 itemsContainer.appendChild(item);
             });
