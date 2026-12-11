@@ -1195,14 +1195,43 @@ Motivation banner DASHBOARD
 }
 
 .task-timetable-container {
-  max-width: 100%;
-  min-width: 0;
+  max-height: clamp(260px, 34vh, 340px);
+  overflow-y: auto;
   overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  border: 1px solid var(--border);
-  border-radius: 12px;
 }
+
+.task-week-header,
+.task-week-all-day {
+  position: sticky;
+  z-index: 2;
+}
+
+.task-week-header {
+  top: 0;
+}
+
+.task-time-label {
+  height: 22px;
+  line-height: 22px;
+  font-size: 0.7rem;
+}
+
+.task-week-day-column {
+  height: 528px;
+  min-height: 528px;
+  background-size: 100% 22px;
+}
+
+.task-week-event {
+  min-height: 20px;
+  padding: 2px 6px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 
 .task-week-calendar {
   --task-hour-height: 60px;

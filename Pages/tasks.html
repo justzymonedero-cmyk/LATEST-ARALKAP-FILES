@@ -610,9 +610,11 @@
         return positionedEvents;
     }
 
-    function renderTimedCalendar(dates) {
-        const HOUR_HEIGHT = 24;
+        function renderTimedCalendar(dates) {
+        const HOUR_HEIGHT = 22;
         const MINUTE_SCALE = HOUR_HEIGHT / 60;
+        const TOTAL_HEIGHT = 24 * HOUR_HEIGHT;
+
         const calendar = document.createElement("div");
         calendar.className = "task-week-calendar";
         calendar.dataset.dayCount = String(dates.length);
@@ -663,9 +665,12 @@
         grid.style.gridTemplateColumns = "62px minmax(0, 1fr)";
         const timeAxis = document.createElement("div");
         timeAxis.className = "task-time-axis";
+        timeAxis.style.height = `${TOTAL_HEIGHT}px`;
         for (let hour = 0; hour < 24; hour += 1) {
             const label = document.createElement("div");
             label.className = "task-time-label";
+            label.style.height = `${HOUR_HEIGHT}px`;
+            label.style.lineHeight = `${HOUR_HEIGHT}px`;
             label.textContent = formatCalendarHour(hour);
             timeAxis.appendChild(label);
         }
@@ -674,16 +679,25 @@
         const dayColumns = document.createElement("div");
         dayColumns.className = "task-week-days";
         dayColumns.style.gridTemplateColumns = `repeat(${dates.length}, minmax(0, 1fr))`;
+        let earliestStart = null;
+
         dates.forEach((date) => {
             const dayKey = taskDateKey(date);
             const dayColumn = document.createElement("div");
             dayColumn.className = "task-week-day-column";
             dayColumn.dataset.date = dayKey;
+            dayColumn.style.height = `${TOTAL_HEIGHT}px`;
+            dayColumn.style.minHeight = `${TOTAL_HEIGHT}px`;
+            dayColumn.style.backgroundSize = `100% ${HOUR_HEIGHT}px`;
+
             const dayEvents = layoutOverlappingEvents(
                 scheduledTasks.filter((task) => task.dueDate === dayKey)
             );
 
             dayEvents.forEach((positioned) => {
+                if (earliestStart === null || positioned.startMinutes < earliestStart) {
+                    earliestStart = positioned.startMinutes;
+                }
                 const event = createCalendarEvent(positioned.task, "task-week-event");
                 const columnWidth = 100 / positioned.columnCount;
                 const rawHeight = (positioned.endMinutes - positioned.startMinutes) * MINUTE_SCALE;
@@ -698,6 +712,9 @@
         grid.appendChild(dayColumns);
         calendar.appendChild(grid);
         timetableEl.replaceChildren(calendar);
+
+        const focusMinutes = earliestStart !== null ? Math.max(0, earliestStart - 60) : 7 * 60;
+        timetableEl.scrollTop = focusMinutes * MINUTE_SCALE;
     }
 
     function renderWeekTimetable() {
