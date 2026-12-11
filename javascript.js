@@ -174,13 +174,18 @@ if ((isAppPage || userAvatarImages.length) && sharedScriptUrl) {
           }
         }
 
-        const avatarURL = getProfileAvatarUrl(accountData.avatarId);
+                const avatarURL = getProfileAvatarUrl(accountData.avatarId) || user.photoURL;
         userAvatarImages.forEach((image) => {
+          const fallbackSrc = image.dataset.fallbackAvatar || image.getAttribute("src");
           image.onerror = () => {
             image.onerror = null;
-            image.src = image.dataset.fallbackAvatar;
+            if (fallbackSrc) image.src = fallbackSrc;
           };
-          image.src = avatarURL || image.dataset.fallbackAvatar;
+          if (avatarURL) {
+            image.src = avatarURL;
+          } else if (fallbackSrc) {
+            image.src = fallbackSrc;
+          }
         });
       });
     })
