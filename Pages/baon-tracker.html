@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,10 +12,9 @@
 
     <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
 
-    <!-- SIDEBAR -->
     <aside class="sidebar dashboard-sidebar" id="app-sidebar" aria-label="Dashboard sidebar">
         <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar" aria-expanded="false" aria-controls="app-sidebar"></button>
-        <a class="dashboard-brand" href="dashboard.html" aria-label="AralKap dashboard">
+        <a class="dashboard-brand" href="../dashboard.html" aria-label="AralKap dashboard">
             <img src="../Icons/blue.svg" class="blue-icon" alt="">
             <img src="../Icons/white.svg" class="white-icon" alt="">
             <span>AralKap<small>STUDENT COMPANION</small></span>
@@ -63,7 +61,7 @@
 
         <div class="dashboard-sidebar-footer sidebar-footer">
             <a class="sidebar-profile-link" href="profile.html">
-                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="../Icons/profile_icon_default.webp" alt="">
+                <img data-user-avatar data-fallback-avatar="../Icons/profile_icon_default.webp" src="../Icons/profile_icon_default.webp" alt="">
                 <span class="nav-text">My Profile</span>
             </a>
             <a href="settings.html" class="nav-link">
@@ -85,12 +83,10 @@
         </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
 
         <label for="sidebar-toggle" class="mobile-sidebar-overlay" aria-hidden="true"></label>
 
-        <!-- HEADER -->
         <header class="dashboard-header">
 
             <div class="header-leading">
@@ -119,14 +115,12 @@
 
             <div class="header-actions">
                 <div class="profile-button" aria-hidden="true">
-                    <img data-user-avatar data-fallback-avatar="../Icons/user.png" src="../Icons/user.png" alt="">
+                    <img data-user-avatar data-fallback-avatar="../Icons/profile_icon_default.webp" src="../Icons/profile_icon_default.webp" alt="">
                 </div>
             </div>
 
         </header>
 
-
-        <!-- PERIOD SELECTOR -->
         <section class="baon-period">
             <div>
                 <h2>Financial Overview</h2>
@@ -140,8 +134,6 @@
             </select>
         </section>
 
-
-        <!-- FINANCIAL SUMMARY -->
         <section class="baon-feature-overview">
             <article class="content-card allowance-card">
                 <img src="../Icons/baon-lightmode.webp" class="nav-icon icon-lightmode" alt="Baon">
@@ -177,8 +169,6 @@
             </article>
         </section>
 
-
-        <!-- TRANSACTION HISTORY -->
         <section class="content-card transaction-card">
 
             <div class="section-heading transaction-heading">
@@ -199,8 +189,6 @@
                 </button>
             </div>
 
-
-            <!-- EMPTY TRANSACTIONS -->
             <div class="transaction-empty">
 
                 <img src="../Icons/money_blue.webp" class="money-icon icon-lightmode" alt="Notifications">
@@ -216,8 +204,6 @@
 
         </section>
 
-
-        <!-- MONEY TIP -->
         <section class="baon-advice">
 
             <img src="../Icons/bulb_blue.webp" class="cute-icon icon-lightmode" alt="Notifications">
@@ -236,99 +222,96 @@
 
     </main>
 
-    
-<!-- ADD ALLOWANCE OR EXPENSE FORM -->
-<div class="baon-modal" id="baon-modal" hidden>
+    <div class="baon-modal" id="baon-modal" hidden>
 
-    <div class="baon-modal-overlay" data-close-modal></div>
+        <div class="baon-modal-overlay" data-close-modal></div>
 
-    <div class="baon-modal-content"
-         role="dialog"
-         aria-modal="true"
-         aria-labelledby="baon-modal-title">
+        <div class="baon-modal-content"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="baon-modal-title">
 
-        <div class="baon-modal-header">
-            <div>
-                <h2 id="baon-modal-title">Add Allowance</h2>
-                <p id="baon-modal-description">Record money received.</p>
-            </div>
+            <div class="baon-modal-header">
+                <div>
+                    <h2 id="baon-modal-title">Add Allowance</h2>
+                    <p id="baon-modal-description">Record money received.</p>
+                </div>
 
-            <button type="button"
-                    class="baon-modal-close"
-                    data-close-modal
-                    aria-label="Close">
-                &times;
-            </button>
-        </div>
-
-        <form id="baon-form">
-
-            <div class="baon-form-group" id="allowance-cycle-field" hidden>
-                <label for="allowance-cycle">Allowance schedule</label>
-                <select id="allowance-cycle">
-                    <option value="Weekly">Weekly</option>
-                    <option value="Monthly" selected>Monthly</option>
-                </select>
-                <small>It remains in transaction history after this period ends.</small>
-            </div>
-
-            <div class="baon-form-group" id="transaction-category-field">
-                <label for="transaction-category">Transaction Type</label>
-                <select id="transaction-category" required>
-                    <option value="" disabled selected>
-                        Select expense type
-                    </option>
-                    <option value="Food">Food</option>
-                    <option value="Transportation">Transportation</option>
-                    <option value="School">School</option>
-                    <option value="Others">Others</option>
-                </select>
-            </div>
-
-            <div class="baon-form-group">
-                <label for="transaction-amount">Amount (₱)</label>
-                <input type="number"
-                       id="transaction-amount"
-                       placeholder="0.00"
-                       min="0.01"
-                       step="0.01"
-                       required>
-            </div>
-
-            <div class="baon-form-group">
-                <label for="transaction-date">Date</label>
-                <input type="date"
-                       id="transaction-date"
-                       required>
-            </div>
-
-            <div class="baon-form-group">
-                <label for="transaction-note">Notes (Optional)</label>
-                <textarea id="transaction-note"
-                          rows="3"
-                          placeholder="Additional details..."></textarea>
-            </div>
-
-            <div class="baon-modal-actions">
                 <button type="button"
-                        class="baon-cancel-button"
-                        data-close-modal>
-                    Cancel
-                </button>
-
-                <button type="submit" class="baon-save-button">
-                    Save Allowance
+                        class="baon-modal-close"
+                        data-close-modal
+                        aria-label="Close">
+                    &times;
                 </button>
             </div>
 
-        </form>
+            <form id="baon-form">
+
+                <div class="baon-form-group" id="allowance-cycle-field" hidden>
+                    <label for="allowance-cycle">Allowance schedule</label>
+                    <select id="allowance-cycle">
+                        <option value="Weekly">Weekly</option>
+                        <option value="Monthly" selected>Monthly</option>
+                    </select>
+                    <small>It remains in transaction history after this period ends.</small>
+                </div>
+
+                <div class="baon-form-group" id="transaction-category-field">
+                    <label for="transaction-category">Transaction Type</label>
+                    <select id="transaction-category" required>
+                        <option value="" disabled selected>
+                            Select expense type
+                        </option>
+                        <option value="Food">Food</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="School">School</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="baon-form-group">
+                    <label for="transaction-amount">Amount (₱)</label>
+                    <input type="number"
+                           id="transaction-amount"
+                           placeholder="0.00"
+                           min="0.01"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div class="baon-form-group">
+                    <label for="transaction-date">Date</label>
+                    <input type="date"
+                           id="transaction-date"
+                           required>
+                </div>
+
+                <div class="baon-form-group">
+                    <label for="transaction-note">Notes (Optional)</label>
+                    <textarea id="transaction-note"
+                              rows="3"
+                              placeholder="Additional details..."></textarea>
+                </div>
+
+                <div class="baon-modal-actions">
+                    <button type="button"
+                            class="baon-cancel-button"
+                            data-close-modal>
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="baon-save-button">
+                        Save Allowance
+                    </button>
+                </div>
+
+            </form>
+        </div>
     </div>
-</div>
 
-
-<script src="../javascript.js"></script>
-<script type="module" src="../modules/dashboard/user-streak.js"></script>
-<script type="module" src="../modules/notifications/notifications.js"></script>
+    <script src="../javascript.js"></script>
+    <script type="module" src="../modules/dashboard/user-streak.js"></script>
+    <script type="module" src="../modules/notifications/notifications.js"></script>
 
     <script type="module">
     import { auth, db } from "../firebase-config.js";
@@ -342,7 +325,8 @@
         updateDoc,
         deleteDoc,
         query,
-        orderBy
+        orderBy,
+        serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
     let currentUser = null;
@@ -415,7 +399,6 @@
         button.addEventListener("click", () => { baonModal.hidden = true; });
     });
 
-    // 1. AUTH GUARD & INITIAL LOAD
     onAuthStateChanged(auth, async (user) => {
         if (!user) {
             window.location.href = "../login.html";
@@ -442,7 +425,6 @@
         if (addType === "allowance") openEntryForm("Allowance");
     });
 
-    // 2. LOGOUT HANDLER
     const logoutBtn = document.querySelector("[data-account-signout]");
     if (logoutBtn) {
         logoutBtn.addEventListener("click", async () => {
@@ -451,7 +433,6 @@
         });
     }
 
-    // HELPER: Check if a transaction date belongs to the current active period
     function isInCurrentPeriod(dateStr, period) {
         if (!dateStr) return false;
         const txDate = new Date(dateStr + "T00:00:00");
@@ -469,7 +450,6 @@
         }
 
         if (period === "This Week") {
-            // Start of current week (Sunday) to end of week (Saturday)
             const startOfWeek = new Date(now);
             startOfWeek.setHours(0, 0, 0, 0);
             startOfWeek.setDate(now.getDate() - now.getDay());
@@ -484,7 +464,6 @@
         return true;
     }
 
-    // 3. LOAD ALL TRANSACTIONS FROM FIRESTORE
     async function loadTransactions() {
         if (!currentUser) return;
         const txRef = collection(db, "users", currentUser.uid, "transactions");
@@ -541,7 +520,6 @@
         return `${year}-${month}-${day}`;
     }
 
-    // Expired weekly/monthly allowances stay in history but no longer count as active.
     async function updateActivePeriodSummary() {
         const selectedPeriod = periodSelect ? periodSelect.value : "This Month";
         if (monthLabel) monthLabel.textContent = selectedPeriod;
@@ -598,7 +576,6 @@
             ? `conic-gradient(${slices.join(", ")})`
             : "";
 
-        // Sync current active balance to index.html Dashboard
         await updateDoc(doc(db, "users", currentUser.uid), {
             totalAllowance,
             spentAllowance: totalExpenses,
@@ -606,7 +583,6 @@
         });
     }
 
-    // 5. RENDER FULL PERMANENT HISTORY GROUPED BY ALLOWANCE / MONTH
     function renderGroupedHistory() {
         const filtered = allTransactions.filter((tx) => {
             return tx.type === activeTypeFilter;
@@ -627,7 +603,6 @@
 
         emptyStateEl.style.display = "none";
 
-        // Group all saved transactions by Month & Year (e.g., "November 2026")
         const groups = {};
         filtered.forEach((tx) => {
             const txDate = new Date((tx.date || "2026-01-01") + "T00:00:00");
@@ -640,7 +615,6 @@
         });
 
         Object.entries(groups).forEach(([monthTitle, txs]) => {
-            // Find the allowance(s) recorded during this month
             const monthAllowances = txs.filter((t) => t.type === "Allowance");
             const allowanceNames =
                 monthAllowances.length > 0
@@ -715,7 +689,7 @@
                         try {
                             await updateDoc(doc(db, "users", currentUser.uid, "transactions", tx.id), {
                                 status: isCancelled ? "active" : "cancelled",
-                                cancelledAt: isCancelled ? null : new Date()
+                                cancelledAt: isCancelled ? null : serverTimestamp()
                             });
                             await loadTransactions();
                         } catch (error) {
@@ -738,7 +712,6 @@
         });
     }
 
-    // 6. SAVE NEW TRANSACTION
     baonForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         e.stopImmediatePropagation();
@@ -792,7 +765,7 @@
                 cycleEndDate,
                 status: "active",
                 periodTag: periodSelect ? periodSelect.value : "This Month",
-                createdAt: new Date()
+                createdAt: serverTimestamp()
             });
 
             baonForm.reset();
@@ -810,7 +783,6 @@
         }
     }, true);
 
-    // 7. PERIOD DROPDOWN, FILTER TABS & SEARCH
     if (periodSelect) {
         periodSelect.addEventListener("change", async () => {
             await updateActivePeriodSummary();
@@ -828,9 +800,7 @@
 
     updateEntryForm("Allowance");
 
-</script>
-
+    </script>
 
 </body>
 </html>
-
