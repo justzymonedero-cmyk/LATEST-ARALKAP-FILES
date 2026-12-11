@@ -114,13 +114,11 @@
                 </div>
             </div>
 
-           
-                <div class="header-actions">
-                    <a class="profile-button" href="profile.html" aria-label="My Profile">
-                        <img data-user-avatar data-fallback-avatar="../Icons/profile_icon_default.webp" src="../Icons/profile_icon_default.webp" alt="">
-                    </a>
-                </div>
-       
+            <div class="header-actions">
+                <a class="profile-button" href="profile.html" aria-label="My Profile">
+                    <img data-user-avatar data-fallback-avatar="../Icons/profile_icon_default.webp" src="../Icons/profile_icon_default.webp" alt="">
+                </a>
+            </div>
 
         </header>
 
@@ -613,6 +611,8 @@
     }
 
     function renderTimedCalendar(dates) {
+        const HOUR_HEIGHT = 24;
+        const MINUTE_SCALE = HOUR_HEIGHT / 60;
         const calendar = document.createElement("div");
         calendar.className = "task-week-calendar";
         calendar.dataset.dayCount = String(dates.length);
@@ -686,8 +686,9 @@
             dayEvents.forEach((positioned) => {
                 const event = createCalendarEvent(positioned.task, "task-week-event");
                 const columnWidth = 100 / positioned.columnCount;
-                event.style.top = `${positioned.startMinutes}px`;
-                event.style.height = `${positioned.endMinutes - positioned.startMinutes}px`;
+                const rawHeight = (positioned.endMinutes - positioned.startMinutes) * MINUTE_SCALE;
+                event.style.top = `${positioned.startMinutes * MINUTE_SCALE}px`;
+                event.style.height = `${Math.max(rawHeight, 20)}px`;
                 event.style.left = `calc(${columnWidth * positioned.column}% + 2px)`;
                 event.style.width = `calc(${columnWidth}% - 4px)`;
                 dayColumn.appendChild(event);
@@ -876,7 +877,7 @@
                 await loadTasks();
             });
 
-                    const deleteBtn = item.querySelector(".delete-task-btn");
+            const deleteBtn = item.querySelector(".delete-task-btn");
             deleteBtn.addEventListener("click", async () => {
                 const confirmed = await window.askConfirmation({
                     title: "Delete task?",
@@ -890,7 +891,6 @@
                 await deleteDoc(doc(db, "users", currentUser.uid, "tasks", task.id));
                 await loadTasks();
             });
-
 
             item.querySelector(".edit-task-btn").addEventListener("click", () => {
                 openTaskForm(task);
