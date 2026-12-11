@@ -64,11 +64,13 @@ document.querySelectorAll("[data-account-signout]").forEach((button) => {
   });
 });
 
-elements.date.textContent = new Intl.DateTimeFormat(undefined, {
-  weekday: "long",
-  month: "long",
-  day: "numeric",
-}).format(new Date());
+if (elements.date) {
+  elements.date.textContent = new Intl.DateTimeFormat(undefined, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  }).format(new Date());
+}
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
@@ -88,7 +90,9 @@ onAuthStateChanged(auth, async (user) => {
       return;
     }
     currentUser = user;
-    elements.welcome.textContent = `Welcome back, ${user.displayName || "Student"}`;
+    if (elements.welcome) {
+      elements.welcome.textContent = `Welcome back, ${user.displayName || "Student"}`;
+    }
     await loadDashboard();
   } catch (error) {
     console.error("Unable to initialize the dashboard:", error);
@@ -98,12 +102,14 @@ onAuthStateChanged(auth, async (user) => {
 
 window.addEventListener("aralkap:streak-updated", (event) => {
   const streak = Number(event.detail?.currentStreak);
-  if (Number.isFinite(streak)) elements.streak.textContent = String(streak);
+  if (Number.isFinite(streak) && elements.streak) {
+    elements.streak.textContent = String(streak);
+  }
 });
 
-elements.assistantForm.addEventListener("submit", (event) => {
+elements.assistantForm?.addEventListener("submit", (event) => {
   event.preventDefault();
-  openAssistant(elements.assistantInput.value);
+  openAssistant(elements.assistantInput?.value || "");
 });
 
 document.querySelectorAll("[data-assistant-prompt]").forEach((button) => {
@@ -162,8 +168,10 @@ async function loadAccountDetails() {
     getDoc(doc(db, "users", currentUser.uid, "activity", "streak")),
   ]);
   const fullName = profile.exists() ? profile.data().fullName : "";
-  if (fullName) elements.welcome.textContent = `Welcome back, ${fullName}`;
-  if (streak.exists()) {
+  if (fullName && elements.welcome) {
+    elements.welcome.textContent = `Welcome back, ${fullName}`;
+  }
+  if (streak.exists() && elements.streak) {
     const currentStreak = Number(streak.data().currentStreak || 0);
     elements.streak.textContent = String(currentStreak);
   }
@@ -175,12 +183,20 @@ function renderTodo() {
   const percentage = todaysTasks.length
     ? Math.round((completed / todaysTasks.length) * 100)
     : 0;
-  elements.todoLabel.textContent = todaysTasks.length
-    ? `${completed} of ${todaysTasks.length} tasks completed`
-    : "A clear day starts with a plan";
-  elements.todoCount.textContent = todaysTasks.length ? `${percentage}%` : "";
-  elements.todoBar.style.width = `${percentage}%`;
-  updateProgressbar(elements.todoBar, percentage);
+  if (elements.todoLabel) {
+    elements.todoLabel.textContent = todaysTasks.length
+      ? `${completed} of ${todaysTasks.length} tasks completed`
+      : "A clear day starts with a plan";
+  }
+  if (elements.todoCount) {
+    elements.todoCount.textContent = todaysTasks.length ? `${percentage}%` : "";
+  }
+  if (elements.todoBar) {
+    elements.todoBar.style.width = `${percentage}%`;
+    updateProgressbar(elements.todoBar, percentage);
+  }
+
+  if (!elements.todo) return;
 
   if (!todaysTasks.length) {
     elements.todo.replaceChildren(
@@ -263,19 +279,24 @@ function renderFinance(transactions) {
     ? Math.min(100, Math.round((monthExpenses / activeAllowance) * 100))
     : 0;
 
-  elements.remaining.textContent = currency.format(remaining);
-  elements.allowance.textContent = currency.format(monthAllowanceReceived);
-  elements.expenses.textContent = currency.format(monthExpenses);
-  elements.savings.textContent = currency.format(monthSavings);
-  elements.budgetLabel.textContent = activeAllowance
-    ? `${used}%`
-    : "No active allowance";
-  elements.budgetBar.style.width = `${used}%`;
-  updateProgressbar(elements.budgetBar, used);
-
+  if (elements.remaining) elements.remaining.textContent = currency.format(remaining);
+  if (elements.allowance) elements.allowance.textContent = currency.format(monthAllowanceReceived);
+  if (elements.expenses) elements.expenses.textContent = currency.format(monthExpenses);
+  if (elements.savings) elements.savings.textContent = currency.format(monthSavings);
+  if (elements.budgetLabel) {
+    elements.budgetLabel.textContent = activeAllowance
+      ? `${used}%`
+      : "No active allowance";
+  }
+  if (elements.budgetBar) {
+    elements.budgetBar.style.width = `${used}%`;
+    updateProgressbar(elements.budgetBar, used);
+  }
 }
 
 function renderReviewers(reviewers) {
+  if (!elements.reviewers) return;
+
   if (!reviewers.length) {
     elements.reviewers.replaceChildren(
       emptyState("No saved reviewers yet", "Create a reviewer from your learning materials to keep studying here.", "Generate a reviewer", "Pages/reviewer.html"),
@@ -404,14 +425,14 @@ function emptyState(title, message, linkText, href) {
 }
 
 function updateProgressbar(bar, value) {
-  const track = bar.closest('[role="progressbar"]');
+  const track = bar?.closest('[role="progressbar"]');
   if (track) track.setAttribute("aria-valuenow", String(value));
 }
 
 function openAssistant(message) {
   const prompt = message.trim();
   if (!prompt) {
-    elements.assistantInput.focus();
+    elements.assistantInput?.focus();
     return;
   }
   try {
@@ -425,16 +446,16 @@ function openAssistant(message) {
 
 function showPanelError(panel, error) {
   const copy = "This section could not be loaded. Please refresh to try again.";
-  if (panel === "tasks") {
+  if (panel === "tasks" && elements.todo) {
     elements.todo.replaceChildren(createElement("p", "dashboard-status", copy));
   } else if (panel === "transactions") {
-    elements.remaining.textContent = "Unavailable";
-    elements.allowance.textContent = "—";
-    elements.expenses.textContent = "—";
-    elements.savings.textContent = "—";
-  } else if (panel === "reviewers") {
+    if (elements.remaining) elements.remaining.textContent = "Unavailable";
+    if (elements.allowance) elements.allowance.textContent = "—";
+    if (elements.expenses) elements.expenses.textContent = "—";
+    if (elements.savings) elements.savings.textContent = "—";
+  } else if (panel === "reviewers" && elements.reviewers) {
     elements.reviewers.replaceChildren(createElement("p", "dashboard-status", copy));
-  } else if (panel === "account") {
+  } else if (panel === "account" && elements.streak) {
     elements.streak.textContent = "—";
   }
   console.error(`Dashboard ${panel} error details:`, error);
@@ -442,6 +463,7 @@ function showPanelError(panel, error) {
 
 function showStatus(id, text) {
   const status = document.getElementById(id);
+  if (!status) return;
   status.textContent = text;
   status.hidden = false;
   window.setTimeout(() => {
