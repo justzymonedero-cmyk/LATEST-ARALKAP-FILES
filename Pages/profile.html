@@ -391,6 +391,14 @@
         } finally {
             renderAvatarOptions(currentProfile.avatarId);
         }
+
+            const statusBadge = document.querySelector(".ap-account-status");
+    if (statusBadge) {
+        const isVerified = Boolean(currentUser.emailVerified);
+        statusBadge.classList.toggle("is-verified", isVerified);
+        statusBadge.lastChild.textContent = isVerified ? "Email verified" : "Email not verified";
+    }
+
     }
 
     renderAvatarOptions();

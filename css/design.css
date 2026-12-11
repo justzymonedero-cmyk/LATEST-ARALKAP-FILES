@@ -2531,7 +2531,10 @@ body.app-page[data-theme="dark"] .task-calendar-event {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  padding: 6px 10px;
+  border-radius: 99px;
   color: #b45309;
+  background: rgba(180, 83, 9, 0.12);
   font-size: 11px;
   font-weight: 600;
 }
@@ -2545,11 +2548,31 @@ body.app-page[data-theme="dark"] .task-calendar-event {
 
 .ap-account-status.is-verified {
   color: #188038;
+  background: rgba(24, 128, 56, 0.12);
 }
 
 .ap-account-status.is-verified span {
   background: #188038;
 }
+
+body.app-page[data-theme="dark"] .ap-account-status {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.15);
+}
+
+body.app-page[data-theme="dark"] .ap-account-status span {
+  background: #fbbf24;
+}
+
+body.app-page[data-theme="dark"] .ap-account-status.is-verified {
+  color: #75D1A4;
+  background: rgba(117, 209, 164, 0.15);
+}
+
+body.app-page[data-theme="dark"] .ap-account-status.is-verified span {
+  background: #75D1A4;
+}
+
 
 .ap-edit-button {
   padding: 11px 17px;
