@@ -8486,6 +8486,12 @@ body.app-page[data-theme="dark"] .task-page .task-list-status.is-missed {
 }
 
 @media (max-width: 700px) {
+  body.dashboard-page.app-page .sidebar-toggle:checked ~ .dashboard-sidebar .sidebar-collapse-button {
+    left: auto !important;
+    right: 12px !important;
+    transform: none !important;
+  }
+
   body.app-page .sidebar,
   body.app-page .sidebar-toggle:checked ~ .sidebar {
     background: #F4F7FC !important;
