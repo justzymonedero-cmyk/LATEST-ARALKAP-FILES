@@ -226,14 +226,11 @@ function renderTodo() {
 }
 
 function renderTodoRow(task) {
-  const row = createElement("article", `dashboard-todo-row${isCompleted(task) ? " is-complete" : ""}`);
+  const row = createElement("a", `dashboard-todo-row${isCompleted(task) ? " is-complete" : ""}`);
+  row.href = "Pages/tasks.html";
+  row.setAttribute("aria-label", `Open tasks page for ${task.title || "untitled task"}`);
   const copy = createElement("div", "dashboard-todo-copy");
-  const title = createElement("strong");
-  const taskLink = createElement("a", "dashboard-todo-title-link", task.title || "Untitled task");
-  taskLink.href = "Pages/tasks.html";
-  taskLink.setAttribute("aria-label", `Open tasks page for ${task.title || "untitled task"}`);
-  title.append(taskLink);
-  copy.append(title);
+  copy.append(createElement("strong", "", task.title || "Untitled task"));
   if (task.description) copy.append(createElement("p", "", task.description));
   const labels = createElement("div", "dashboard-task-labels");
   labels.append(priorityBadge(task.priority));

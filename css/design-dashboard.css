@@ -515,7 +515,9 @@ body.dashboard-page.app-page:not([data-theme="dark"]) .sidebar {
   border: 1px solid var(--glass-border-cream);
   border-radius: 14px;
   background: var(--surface-muted);
+  color: inherit;
   box-shadow: var(--glass-highlight);
+  text-decoration: none;
   transition: background-color .15s ease, border-color .15s ease;
 }
 
@@ -561,15 +563,9 @@ body.dashboard-page.app-page:not([data-theme="dark"]) .sidebar {
   text-overflow: ellipsis;
 }
 
-.dashboard-todo-title-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.dashboard-todo-title-link:hover,
-.dashboard-todo-title-link:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.dashboard-todo-row:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .dashboard-todo-copy p,
