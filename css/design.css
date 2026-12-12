@@ -7557,6 +7557,18 @@ body.app-page[data-theme="dark"] .profile-button img[data-user-avatar] {
 }
 body.app-page[data-theme="dark"] .sidebar-profile-link img[data-user-avatar] { width: 25px; height: 25px; }
 
+body.app-page .header-actions .profile-button > img[data-user-avatar] {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  flex: 0 0 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 /* Show exactly one logout icon for the active theme. */
 .logout-icon img.icon-lightmode { display: block !important; }
 .logout-icon img.icon-darkmode { display: none !important; }
