@@ -316,6 +316,29 @@
   min-height: 190px;
 }
 
+.baon-tracker-page .transaction-history-list {
+  max-height: min(520px, 62vh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 5px;
+  scrollbar-color: rgba(14, 54, 124, .38) transparent;
+  scrollbar-width: thin;
+}
+
+.baon-tracker-page .transaction-history-list[hidden] {
+  display: none;
+}
+
+.baon-tracker-page .transaction-history-list::-webkit-scrollbar {
+  width: 7px;
+}
+
+.baon-tracker-page .transaction-history-list::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(14, 54, 124, .32);
+}
+
 .baon-tracker-page .firebase-history-group {
   margin-top: 16px;
   padding: 16px;

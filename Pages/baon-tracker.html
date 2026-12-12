@@ -204,6 +204,8 @@
 
             </div>
 
+            <div class="transaction-history-list" id="transaction-history-list" hidden></div>
+
         </section>
 
         <section class="baon-advice">
@@ -345,8 +347,8 @@
     const modalTitle = document.getElementById("baon-modal-title");
     const modalDescription = document.getElementById("baon-modal-description");
     const saveButton = baonForm.querySelector('button[type="submit"]');
-    const transactionCard = document.querySelector(".transaction-card");
     const emptyStateEl = document.querySelector(".transaction-empty");
+    const transactionHistoryList = document.getElementById("transaction-history-list");
     const periodSelect = document.querySelector(".baon-period select");
     const monthLabel = document.querySelector(".spending-card .month-label");
     const currencyFormatter = new Intl.NumberFormat("en-PH", {
@@ -595,10 +597,11 @@
             return activeTypeFilter === "All" || tx.type === activeTypeFilter;
         });
 
-        transactionCard.querySelectorAll(".firebase-history-group").forEach((el) => el.remove());
+        transactionHistoryList.replaceChildren();
 
         if (filtered.length === 0) {
             emptyStateEl.style.display = "";
+            transactionHistoryList.hidden = true;
             emptyStateEl.querySelector("h3").textContent =
                 activeTypeFilter === "All" ? "No transactions yet" : `No ${activeTypeFilter.toLowerCase()} entries yet`;
             emptyStateEl.querySelector("p").textContent =
@@ -611,6 +614,7 @@
         }
 
         emptyStateEl.style.display = "none";
+        transactionHistoryList.hidden = false;
 
         const groups = {};
         filtered.forEach((tx) => {
@@ -705,7 +709,7 @@
                 itemsContainer.appendChild(item);
             });
 
-            transactionCard.appendChild(groupWrapper);
+            transactionHistoryList.appendChild(groupWrapper);
         });
     }
 
