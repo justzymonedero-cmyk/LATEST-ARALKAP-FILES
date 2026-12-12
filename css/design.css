@@ -8281,6 +8281,30 @@ body.app-page.auth-ready {
   color: var(--muted);
 }
 
+.task-page .task-list-status.is-completed {
+  border-color: rgba(22, 128, 78, .22);
+  background: #e7f5ec;
+  color: #176b40;
+}
+
+.task-page .task-list-status.is-missed {
+  border-color: rgba(171, 52, 52, .22);
+  background: var(--purple-soft);
+  color: var(--danger);
+}
+
+body.app-page[data-theme="dark"] .task-page .task-list-status.is-completed {
+  border-color: rgba(117, 209, 164, .28);
+  background: rgba(35, 103, 69, .3);
+  color: #8be0b1;
+}
+
+body.app-page[data-theme="dark"] .task-page .task-list-status.is-missed {
+  border-color: rgba(255, 146, 146, .28);
+  background: rgba(111, 46, 46, .32);
+  color: #ffaaaa;
+}
+
 .task-page .firebase-task-copy > p {
   margin: 5px 0 0;
   color: var(--text);

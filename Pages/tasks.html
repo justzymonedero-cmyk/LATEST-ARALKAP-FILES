@@ -880,6 +880,11 @@
 
         filtered.forEach((task) => {
             const isDone = task.completed === true || task.status === "Completed";
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const dueDate = task.dueDate ? new Date(`${task.dueDate}T00:00:00`) : null;
+            const isMissed = !isDone && dueDate && !Number.isNaN(dueDate.getTime()) && dueDate < today;
+            const taskStatus = isDone ? "Completed" : isMissed ? "Missed" : "To Do";
             const taskColor = /^#[0-9a-f]{6}$/i.test(task.color || "") ? task.color : "#dbeafe";
             const taskIcons = taskCategoryIcons[task.category] || taskCategoryIcons.Other;
             const item = document.createElement("div");
@@ -896,7 +901,7 @@
                     <div class="firebase-task-copy">
                         <div class="firebase-task-heading">
                             <h4>${task.title}</h4>
-                            <span class="task-list-status">${isDone ? "Completed" : "To Do"}</span>
+                            <span class="task-list-status${isDone ? " is-completed" : isMissed ? " is-missed" : ""}">${taskStatus}</span>
                         </div>
                         ${task.description ? `<p>${task.description}</p>` : ""}
                         <div class="firebase-task-meta">
