@@ -680,23 +680,18 @@ window.askConfirmation = function ({
             modal.hidden = true;
             cancelBtn.removeEventListener("click", onCancel);
             acceptBtn.removeEventListener("click", onAccept);
-            modal.removeEventListener("click", onBackdrop);
             document.removeEventListener("keydown", onKeydown);
             resolve(result);
         };
 
         const onCancel = () => cleanup(false);
         const onAccept = () => cleanup(true);
-        const onBackdrop = (e) => {
-            if (e.target === modal) cleanup(false);
-        };
         const onKeydown = (e) => {
             if (e.key === "Escape") cleanup(false);
         };
 
         cancelBtn.addEventListener("click", onCancel);
         acceptBtn.addEventListener("click", onAccept);
-        modal.addEventListener("click", onBackdrop);
         document.addEventListener("keydown", onKeydown);
     });
 };

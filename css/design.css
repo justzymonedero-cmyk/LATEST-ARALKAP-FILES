@@ -8075,7 +8075,10 @@ body.app-page:not(.dashboard-page) .main-content.feature-page .help-intro {
   display: grid;
   place-items: center;
   padding: 1rem;
-  background:transparent;
+  background: rgba(5, 14, 31, .46);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  pointer-events: auto;
 }
 
 .ak-confirm-modal[hidden] {
@@ -8400,6 +8403,30 @@ body.app-page[data-theme="dark"] .task-page .task-list-status.is-missed {
 
   .task-page .task-item-actions {
     padding-left: 64px;
+  }
+}
+
+@media (max-width: 700px) {
+  body.dashboard-page.app-page:not([data-theme="dark"]) .dashboard-sidebar {
+    background: rgba(255, 255, 255, .94);
+  }
+
+  body.dashboard-page.app-page[data-theme="dark"] .dashboard-sidebar {
+    background: rgba(9, 20, 42, .94);
+  }
+
+  body.dashboard-page.app-page .dashboard-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  body.dashboard-page.app-page .dashboard-sidebar-nav > .nav-link {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: 100%;
   }
 }
 
