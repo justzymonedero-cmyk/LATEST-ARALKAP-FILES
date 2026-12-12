@@ -268,19 +268,19 @@
 }
 
 .baon-tracker-page .food-dot {
-  background: var(--baon-blue);
+  background: #F0781C;
 }
 
 .baon-tracker-page .transport-dot {
-  background: var(--baon-green);
+  background: #0E367C;
 }
 
 .baon-tracker-page .school-dot {
-  background: var(--baon-amber);
+  background: #AB3434;
 }
 
 .baon-tracker-page .other-dot {
-  background: var(--baon-purple);
+  background: #64748B;
 }
 
 .baon-tracker-page .transaction-card {

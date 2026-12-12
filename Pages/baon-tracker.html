@@ -555,27 +555,27 @@
             amountElement.textContent = formatCurrency(amount);
             amountElement.title = formatCurrency(amount);
         });
-        const colors = Object.fromEntries(
-            Object.keys(categories).map((category) => {
-                const marker = document.querySelector(
-                    `[data-spending-category="${category}"] .category-dot`,
-                );
-                return [
-                    category,
-                    marker ? getComputedStyle(marker).backgroundColor : "#0E367C",
-                ];
-            }),
-        );
+        const colors = {
+            Transportation: "#0E367C",
+            Food: "#F0781C",
+            School: "#AB3434",
+            Others: "#64748B",
+        };
         let endAngle = 0;
-        const slices = Object.entries(categories).map(([category, amount]) => {
-            const nextAngle = totalExpenses ? endAngle + amount / totalExpenses * 100 : 0;
-            const slice = `${colors[category]} ${endAngle}% ${nextAngle}%`;
-            endAngle = nextAngle;
-            return slice;
-        });
-        document.getElementById("spending-chart").style.background = totalExpenses
+        const slices = Object.entries(categories)
+            .filter(([, amount]) => amount > 0)
+            .map(([category, amount], index, entries) => {
+                const nextAngle = index === entries.length - 1
+                    ? 360
+                    : endAngle + amount / totalExpenses * 360;
+                const slice = `${colors[category]} ${endAngle}deg ${nextAngle}deg`;
+                endAngle = nextAngle;
+                return slice;
+            });
+        const spendingChart = document.getElementById("spending-chart");
+        spendingChart.style.background = totalExpenses > 0
             ? `conic-gradient(${slices.join(", ")})`
-            : "";
+            : "#E2E8F0";
 
         await updateDoc(doc(db, "users", currentUser.uid), {
             totalAllowance,
