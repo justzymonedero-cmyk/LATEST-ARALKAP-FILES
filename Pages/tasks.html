@@ -328,6 +328,24 @@
     let currentUser = null;
     let allTasks = [];
     let activeStatusFilter = "all";
+    const taskCategoryIcons = {
+        Assignment: {
+            light: "../Icons/summary-todo.gif",
+            dark: "../Icons/summary-todo-white.gif"
+        },
+        Examination: {
+            light: "../Icons/summary-pending-blue.gif",
+            dark: "../Icons/summary-pending-white.gif"
+        },
+        Project: {
+            light: "../Icons/reviewer_blue.webp",
+            dark: "../Icons/reviewer_white.webp"
+        },
+        Other: {
+            light: "../Icons/todo-lightmode.webp",
+            dark: "../Icons/todo.webp"
+        }
+    };
     const compactCalendarView = window.matchMedia("(max-width: 767px)");
     let hasSavedCalendarView = false;
     let calendarViewChosen = false;
@@ -863,6 +881,7 @@
         filtered.forEach((task) => {
             const isDone = task.completed === true || task.status === "Completed";
             const taskColor = /^#[0-9a-f]{6}$/i.test(task.color || "") ? task.color : "#dbeafe";
+            const taskIcons = taskCategoryIcons[task.category] || taskCategoryIcons.Other;
             const item = document.createElement("div");
             item.className = `firebase-task-item${isDone ? " is-complete" : ""}`;
             item.style.borderLeftColor = taskColor;
@@ -870,12 +889,21 @@
             item.innerHTML = `
                 <div class="firebase-task-main">
                     <input type="checkbox" class="dashboard-task-check" ${isDone ? "checked" : ""}>
+                    <span class="task-category-icon" aria-hidden="true">
+                        <img src="${taskIcons.light}" class="icon-lightmode" alt="">
+                        <img src="${taskIcons.dark}" class="icon-darkmode" alt="">
+                    </span>
                     <div class="firebase-task-copy">
-                        <h4>${task.title}</h4>
+                        <div class="firebase-task-heading">
+                            <h4>${task.title}</h4>
+                            <span class="task-list-status">${isDone ? "Completed" : "To Do"}</span>
+                        </div>
                         ${task.description ? `<p>${task.description}</p>` : ""}
-                        <small>
-                            📁 ${task.category} · ⚡ ${task.priority} · 📅 Due: ${task.dueDate}${task.dueTime ? ` · ${formatTaskTime(task.dueTime)}${task.endTime ? `–${formatTaskTime(task.endTime)}` : ""}` : ""}
-                        </small>
+                        <div class="firebase-task-meta">
+                            <span>${task.category}</span>
+                            <span class="task-priority-label">${task.priority} priority</span>
+                            <span>Due ${task.dueDate}${task.dueTime ? ` · ${formatTaskTime(task.dueTime)}${task.endTime ? `–${formatTaskTime(task.endTime)}` : ""}` : ""}</span>
+                        </div>
                     </div>
                 </div>
                 <div class="task-item-actions">
