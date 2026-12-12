@@ -213,6 +213,12 @@
   font-size: 15px;
 }
 
+.baon-tracker-page .transaction-heading .heading-icon img {
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
+}
+
 .baon-tracker-page .spending-card .section-heading h2 {
   margin: 0;
   font-size: 17px;

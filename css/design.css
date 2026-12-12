@@ -7081,6 +7081,12 @@ body.app-page.dashboard-page[data-theme="dark"] .money-tip p { color: var(--text
   font-size: 20px;
 }
 
+.ap-card-heading-icon img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
 .ap-information-item {
   min-height: 58px;
 }
