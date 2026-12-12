@@ -349,6 +349,12 @@
             academicDetails || currentProfile.college || "Student account";
         document.querySelector('[data-profile-field="email"]').textContent =
             currentUser.email || "Not provided";
+        const statusBadge = document.querySelector(".ap-account-status");
+        if (statusBadge) {
+            const isVerified = Boolean(currentUser.emailVerified);
+            statusBadge.classList.toggle("is-verified", isVerified);
+            statusBadge.lastChild.textContent = isVerified ? "Email verified" : "Email not verified";
+        }
         document.querySelector('[data-profile-field="gender"]').textContent =
             currentProfile.gender || "Not provided";
         document.querySelector('[data-profile-field="age"]').textContent =
@@ -395,13 +401,6 @@
         } finally {
             renderAvatarOptions(currentProfile.avatarId);
         }
-
-            const statusBadge = document.querySelector(".ap-account-status");
-    if (statusBadge) {
-        const isVerified = Boolean(currentUser.emailVerified);
-        statusBadge.classList.toggle("is-verified", isVerified);
-        statusBadge.lastChild.textContent = isVerified ? "Email verified" : "Email not verified";
-    }
 
     }
 

@@ -6918,6 +6918,15 @@ body.app-page.dashboard-page[data-theme="dark"] .money-tip p { color: var(--text
   background: var(--green);
 }
 
+.ap-account-status.is-verified {
+  color: #188038;
+  background: rgba(24, 128, 56, 0.12);
+}
+
+.ap-account-status.is-verified span {
+  background: #188038;
+}
+
 .ap-profile-actions {
   display: flex;
   flex-wrap: wrap;
