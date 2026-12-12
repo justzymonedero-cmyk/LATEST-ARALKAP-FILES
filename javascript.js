@@ -235,6 +235,32 @@ if (sidebarToggle) {
     ".sidebar-collapse-button, .dashboard-mobile-menu",
   );
   const mobileMenuButton = document.querySelector(".dashboard-mobile-menu");
+  let lockedPageScrollY = 0;
+  let savedBodyScrollStyles = null;
+
+  function setMobileScrollLock(locked) {
+    if (locked && mobileView.matches && !savedBodyScrollStyles) {
+      lockedPageScrollY = window.scrollY;
+      savedBodyScrollStyles = {
+        position: document.body.style.position,
+        top: document.body.style.top,
+        left: document.body.style.left,
+        right: document.body.style.right,
+        width: document.body.style.width,
+        overflow: document.body.style.overflow,
+      };
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${lockedPageScrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+      document.body.style.overflow = "hidden";
+    } else if (!locked && savedBodyScrollStyles) {
+      Object.assign(document.body.style, savedBodyScrollStyles);
+      savedBodyScrollStyles = null;
+      window.scrollTo(0, lockedPageScrollY);
+    }
+  }
 
   function updateSidebarButtons() {
     sidebarButtons.forEach((button) => {
@@ -252,6 +278,7 @@ if (sidebarToggle) {
     sidebarToggle.checked = mobileView.matches
       ? false
       : localStorage.getItem("sidebarCollapsed") === "true";
+    setMobileScrollLock(false);
     document.documentElement.classList.add("sidebar-ready");
     updateSidebarButtons();
   }
@@ -259,12 +286,23 @@ if (sidebarToggle) {
   syncSidebar();
 
   sidebarToggle.addEventListener("change", () => {
+    setMobileScrollLock(sidebarToggle.checked);
     if (!mobileView.matches) {
       localStorage.setItem("sidebarCollapsed", String(sidebarToggle.checked));
     } else if (!sidebarToggle.checked) {
       mobileMenuButton?.focus();
     }
     updateSidebarButtons();
+  });
+
+  mobileView.addEventListener("change", () => {
+    if (!mobileView.matches) {
+      setMobileScrollLock(false);
+    } else {
+      sidebarToggle.checked = false;
+      setMobileScrollLock(false);
+      updateSidebarButtons();
+    }
   });
 
   sidebarButtons.forEach((button) => {

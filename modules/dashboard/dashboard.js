@@ -227,32 +227,13 @@ function renderTodo() {
 
 function renderTodoRow(task) {
   const row = createElement("article", `dashboard-todo-row${isCompleted(task) ? " is-complete" : ""}`);
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.className = "dashboard-task-check";
-  checkbox.checked = isCompleted(task);
-  checkbox.setAttribute("aria-label", `Mark ${task.title || "task"} complete`);
-  checkbox.addEventListener("change", async () => {
-    const completed = checkbox.checked;
-    checkbox.disabled = true;
-    try {
-      await updateDoc(doc(db, "users", currentUser.uid, "tasks", task.id), {
-        completed,
-        status: completed ? "Completed" : "To Do",
-      });
-      task.completed = completed;
-      task.status = completed ? "Completed" : "To Do";
-      renderTodo();
-    } catch (error) {
-      checkbox.checked = !completed;
-      checkbox.disabled = false;
-      console.error("Unable to update task completion:", error);
-      showStatus("dashboard-todo-status", "Could not update this task. Please try again.");
-    }
-  });
-
   const copy = createElement("div", "dashboard-todo-copy");
-  copy.append(createElement("strong", "", task.title || "Untitled task"));
+  const title = createElement("strong");
+  const taskLink = createElement("a", "dashboard-todo-title-link", task.title || "Untitled task");
+  taskLink.href = "Pages/tasks.html";
+  taskLink.setAttribute("aria-label", `Open tasks page for ${task.title || "untitled task"}`);
+  title.append(taskLink);
+  copy.append(title);
   if (task.description) copy.append(createElement("p", "", task.description));
   const labels = createElement("div", "dashboard-task-labels");
   labels.append(priorityBadge(task.priority));
@@ -267,7 +248,7 @@ function renderTodoRow(task) {
     `dashboard-todo-status-pill ${isCompleted(task) ? "is-complete" : isMissing ? "is-missing" : ""}`,
     isCompleted(task) ? "Completed" : isMissing ? "Missing" : "To Do",
   ));
-  row.append(checkbox, copy, labels);
+  row.append(copy, labels);
   return row;
 }
 
