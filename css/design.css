@@ -8505,12 +8505,11 @@ body.app-page[data-theme="dark"] .task-page .task-list-status.is-missed {
   }
 
   body.app-page .sidebar .sidebar-collapse-button {
-    position: sticky !important;
+    position: fixed !important;
     top: max(10px, env(safe-area-inset-top)) !important;
-    left: auto !important;
+    left: calc(100% - 44px) !important;
     right: auto !important;
-    align-self: flex-end;
-    margin: 0 0 -32px auto;
+    margin: 0 !important;
     transform: none !important;
     z-index: 1102;
   }
