@@ -181,7 +181,8 @@
             </div>
 
             <div class="transaction-filters">
-                <button class="transaction-tab active" type="button" data-transaction-type="Allowance">
+                <button class="transaction-tab active" type="button" data-transaction-type="All">All</button>
+                <button class="transaction-tab" type="button" data-transaction-type="Allowance">
                     Allowance
                 </button>
 
@@ -332,7 +333,7 @@
 
     let currentUser = null;
     let allTransactions = [];
-    let activeTypeFilter = "Allowance";
+    let activeTypeFilter = "All";
     let activeEntryType = "Allowance";
     let isSavingTransaction = false;
     const baonForm = document.getElementById("baon-form");
@@ -591,7 +592,7 @@
 
     function renderGroupedHistory() {
         const filtered = allTransactions.filter((tx) => {
-            return tx.type === activeTypeFilter;
+            return activeTypeFilter === "All" || tx.type === activeTypeFilter;
         });
 
         transactionCard.querySelectorAll(".firebase-history-group").forEach((el) => el.remove());
@@ -599,9 +600,11 @@
         if (filtered.length === 0) {
             emptyStateEl.style.display = "";
             emptyStateEl.querySelector("h3").textContent =
-                `No ${activeTypeFilter.toLowerCase()} entries yet`;
+                activeTypeFilter === "All" ? "No transactions yet" : `No ${activeTypeFilter.toLowerCase()} entries yet`;
             emptyStateEl.querySelector("p").textContent =
-                activeTypeFilter === "Allowance"
+                activeTypeFilter === "All"
+                    ? "Your allowances and expenses will appear here."
+                    : activeTypeFilter === "Allowance"
                     ? "Allowance deposits will appear here."
                     : "Your expenses will appear here.";
             return;
@@ -672,52 +675,31 @@
                     </div>
                     <div class="transaction-entry-actions">
                         <strong class="transaction-entry-amount">${sign}${formatCurrency(Number(tx.amount || 0))}</strong>
-                        ${tx.type === "Expenses"
-                            ? `<button type="button" class="cancel-expense-btn">${isCancelled ? "Restore" : "Cancel"}</button>`
-                            : `<button type="button" class="delete-tx-btn">Delete</button>`}
+                        <button type="button" class="delete-tx-btn">Delete</button>
                     </div>
                 `;
 
-                const cancelExpenseButton = item.querySelector(".cancel-expense-btn");
-                if (cancelExpenseButton) {
-                    cancelExpenseButton.setAttribute(
-                        "aria-label",
-                        `${isCancelled ? "Restore" : "Cancel"} expense: ${tx.name}`
-                    );
-                    cancelExpenseButton.addEventListener("click", async () => {
-                        if (!isCancelled && !window.confirm(`Cancel this ₱${Number(tx.amount).toFixed(2)} expense? It will no longer count toward your spending totals.`)) {
-                            return;
-                        }
-                        cancelExpenseButton.disabled = true;
-                        try {
-                            await updateDoc(doc(db, "users", currentUser.uid, "transactions", tx.id), {
-                                status: isCancelled ? "active" : "cancelled",
-                                cancelledAt: isCancelled ? null : serverTimestamp()
-                            });
-                            await loadTransactions();
-                        } catch (error) {
-                            cancelExpenseButton.disabled = false;
-                            alert(`Error ${isCancelled ? "restoring" : "cancelling"} expense: ${error.message}`);
-                        }
-                    });
-                }
-
                 const deleteButton = item.querySelector(".delete-tx-btn");
-                    if (deleteButton) {
-                        deleteButton.addEventListener("click", async () => {
-                            const confirmed = await window.askConfirmation({
-                                title: "Delete allowance entry?",
-                                message: `Remove "${tx.name}" (${formatCurrency(Number(tx.amount || 0))}) from your Baon Tracker? This will recalculate your remaining balance.`,
-                                confirmText: "Delete entry",
-                                cancelText: "Keep entry"
-                            });
-                            if (!confirmed) return;
+                deleteButton.setAttribute("aria-label", `Delete ${tx.type.toLowerCase()}: ${tx.name || "transaction"}`);
+                deleteButton.addEventListener("click", async () => {
+                    const confirmed = await window.askConfirmation({
+                        title: `Delete ${tx.type === "Expenses" ? "expense" : "allowance"}?`,
+                        message: `Remove "${tx.name || "Transaction"}" (${formatCurrency(Number(tx.amount || 0))}) from your Baon Tracker? This cannot be undone.`,
+                        confirmText: "Delete",
+                        cancelText: "Keep transaction",
+                        variant: "primary"
+                    });
+                    if (!confirmed) return;
 
-                            deleteButton.disabled = true;
-                            await deleteDoc(doc(db, "users", currentUser.uid, "transactions", tx.id));
-                            await loadTransactions();
-                        });
+                    deleteButton.disabled = true;
+                    try {
+                        await deleteDoc(doc(db, "users", currentUser.uid, "transactions", tx.id));
+                        await loadTransactions();
+                    } catch (error) {
+                        deleteButton.disabled = false;
+                        alert(`Error deleting transaction: ${error.message}`);
                     }
+                });
 
 
                 itemsContainer.appendChild(item);
