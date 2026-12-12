@@ -8498,7 +8498,21 @@ body.app-page[data-theme="dark"] .task-page .task-list-status.is-missed {
     height: 100dvh !important;
     max-height: 100dvh !important;
     overflow-x: hidden !important;
-    overflow-y: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+
+  body.app-page .sidebar .sidebar-collapse-button {
+    position: sticky !important;
+    top: max(10px, env(safe-area-inset-top)) !important;
+    left: auto !important;
+    right: auto !important;
+    align-self: flex-end;
+    margin: 0 0 -32px auto;
+    transform: none !important;
+    z-index: 1102;
   }
 
   body.app-page .sidebar .brand {
@@ -8506,13 +8520,9 @@ body.app-page[data-theme="dark"] .task-page .task-list-status.is-missed {
   }
 
   body.app-page .sidebar .sidebar-nav {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
+    flex: 0 0 auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
   }
 
   body.app-page .sidebar-nav {
