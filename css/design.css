@@ -7549,7 +7549,12 @@ body.app-page[data-theme="dark"] .sidebar-profile-link img[data-user-avatar] {
   height: 25px;
 }
 
-body.app-page[data-theme="dark"] .profile-button img[data-user-avatar] { width: 24px; height: 24px; }
+body.app-page[data-theme="dark"] .profile-button img[data-user-avatar] {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  filter: none;
+}
 body.app-page[data-theme="dark"] .sidebar-profile-link img[data-user-avatar] { width: 25px; height: 25px; }
 
 /* Show exactly one logout icon for the active theme. */
