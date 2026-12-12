@@ -121,7 +121,6 @@ service cloud.firestore {
           'studentInformationComplete', 'termsAccepted', 'privacyNoticeAcknowledged',
           'termsAcceptedAt', 'createdAt', 'allowanceBalance', 'totalAllowance',
           'spentAllowance', 'avatarId', 'photoURL', 'photoPath', 'profilePicture',
-          'dashboardTutorialCompleted',
           'phoneNumber', 'department', 'position', 'studyPreferences', 'appearance'
         ])
         && (!('uid' in data) || data.uid == uid)
@@ -152,7 +151,6 @@ service cloud.firestore {
         && validOptionalNumber(data, 'allowanceBalance', 0, 1000000000)
         && validOptionalNumber(data, 'totalAllowance', 0, 1000000000)
         && validOptionalNumber(data, 'spentAllowance', 0, 1000000000)
-        && (!('dashboardTutorialCompleted' in data) || data.dashboardTutorialCompleted is bool)
         && validOptionalText(data, 'avatarId', 80)
         && validOptionalText(data, 'photoURL', 2048)
         && validOptionalText(data, 'photoPath', 512)
@@ -425,7 +423,7 @@ service cloud.firestore {
           'courseStrand', 'strand', 'yearLevel', 'collegeLevel', 'year',
           'studentInformationComplete', 'avatarId', 'photoURL', 'photoPath',
           'studyPreferences', 'appearance', 'allowanceBalance', 'totalAllowance',
-          'spentAllowance', 'dashboardTutorialCompleted'
+          'spentAllowance'
         ])
         && (!('email' in resource.data)
           || request.resource.data.email == resource.data.email)

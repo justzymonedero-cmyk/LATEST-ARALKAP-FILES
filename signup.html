@@ -773,7 +773,6 @@
                         privacyNoticeAcknowledged: true,
                         termsAcceptedAt: pendingSignup.termsAcceptedAt,
                         allowanceBalance: 0,
-                        dashboardTutorialCompleted: false,
                         createdAt: new Date()
                     });
                 } else if (pendingGoogleOnboarding) {
@@ -785,7 +784,6 @@
                     if (pendingGoogleOnboarding.isNewUser) {
                         Object.assign(profileData, {
                             allowanceBalance: 0,
-                            dashboardTutorialCompleted: false,
                             createdAt: new Date()
                         });
                     }

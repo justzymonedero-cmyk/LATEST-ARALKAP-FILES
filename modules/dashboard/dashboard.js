@@ -168,9 +168,6 @@ async function loadAccountDetails() {
     getDoc(doc(db, "users", currentUser.uid, "activity", "streak")),
   ]);
   const fullName = profile.exists() ? profile.data().fullName : "";
-  if (profile.exists() && profile.data().dashboardTutorialCompleted === false) {
-    startDashboardTutorial();
-  }
   if (fullName && elements.welcome) {
     elements.welcome.textContent = `Welcome back, ${fullName}`;
   }
@@ -178,103 +175,6 @@ async function loadAccountDetails() {
     const currentStreak = Number(streak.data().currentStreak || 0);
     elements.streak.textContent = String(currentStreak);
   }
-}
-
-function startDashboardTutorial() {
-  const storageKey = `aralkap-dashboard-tutorial-${currentUser.uid}`;
-  if (localStorage.getItem(storageKey) === "complete") return;
-
-  const steps = [
-    {
-      target: "dashboard-todo",
-      title: "To-do",
-      description: "Keep assignments and deadlines in one list. Tasks are ordered by due date, and you can open a task or add one here.",
-    },
-    {
-      target: "dashboard-pera",
-      title: "Baon Tracker",
-      description: "Record allowances, expenses, and savings so you can see your remaining baon and spending at a glance.",
-    },
-    {
-      target: "dashboard-acassistant",
-      title: "Acassistant",
-      description: "Ask study and programming questions, get explanations, and prepare for exams with your study assistant.",
-    },
-    {
-      target: "dashboard-reviewers",
-      title: "Reviewer",
-      description: "Create and revisit study reviewers made from your learning materials to prepare for class and exams.",
-    },
-  ];
-  const overlay = createElement("div", "dashboard-tutorial-overlay");
-  const card = createElement("section", "dashboard-tutorial-card");
-  card.setAttribute("role", "dialog");
-  card.setAttribute("aria-modal", "true");
-  card.setAttribute("aria-live", "polite");
-  const progress = createElement("span", "dashboard-tutorial-progress");
-  const title = createElement("h2");
-  const description = createElement("p");
-  const hint = createElement("span", "dashboard-tutorial-hint", "Click anywhere to continue");
-  card.append(progress, title, description, hint);
-  document.body.append(overlay, card);
-
-  let stepIndex = 0;
-  let activeTarget = null;
-
-  function closeTutorial() {
-    document.removeEventListener("click", handleClick, true);
-    document.removeEventListener("keydown", handleKeydown, true);
-    activeTarget?.classList.remove("dashboard-tutorial-target");
-    overlay.remove();
-    card.remove();
-    localStorage.setItem(storageKey, "complete");
-    updateDoc(doc(db, "users", currentUser.uid), { dashboardTutorialCompleted: true })
-      .catch((error) => console.error("Unable to save dashboard tutorial status:", error));
-  }
-
-  function showStep() {
-    activeTarget?.classList.remove("dashboard-tutorial-target");
-    const step = steps[stepIndex];
-    activeTarget = document.getElementById(step.target);
-    if (!activeTarget) {
-      closeTutorial();
-      return;
-    }
-    activeTarget.classList.add("dashboard-tutorial-target");
-    activeTarget.scrollIntoView({ behavior: "smooth", block: "center" });
-    progress.textContent = `${stepIndex + 1} of ${steps.length}`;
-    title.textContent = step.title;
-    description.textContent = step.description;
-    hint.textContent = stepIndex === steps.length - 1
-      ? "Click anywhere to finish"
-      : "Click anywhere to continue";
-  }
-
-  function advance() {
-    stepIndex += 1;
-    if (stepIndex >= steps.length) {
-      closeTutorial();
-      return;
-    }
-    showStep();
-  }
-
-  function handleClick(event) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    advance();
-  }
-
-  function handleKeydown(event) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      advance();
-    }
-  }
-
-  document.addEventListener("click", handleClick, true);
-  document.addEventListener("keydown", handleKeydown, true);
-  showStep();
 }
 
 function renderTodo() {
