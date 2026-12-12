@@ -584,6 +584,11 @@
         });
     }
 
+    function escapeHtml(value) {
+        const escapes = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+        return String(value ?? "").replace(/[&<>"']/g, (character) => escapes[character]);
+    }
+
     function renderGroupedHistory() {
         const filtered = allTransactions.filter((tx) => {
             return tx.type === activeTypeFilter;
@@ -624,25 +629,21 @@
 
             const isCurrentMonth = isInCurrentPeriod(txs[0].date, "This Month");
             const statusBadge = isCurrentMonth
-                ? `<span style="font-size:0.75rem; padding:2px 8px; border-radius:999px; background:var(--green-soft); color:var(--green); font-weight:600;">Active</span>`
-                : `<span style="font-size:0.75rem; padding:2px 8px; border-radius:999px; background:rgba(128,128,128,0.15); opacity:0.8; font-weight:600;">Past History</span>`;
+                ? `<span class="transaction-period-badge is-active">Active</span>`
+                : `<span class="transaction-period-badge">Past history</span>`;
 
             const groupWrapper = document.createElement("div");
             groupWrapper.className = "firebase-history-group";
-            groupWrapper.style.cssText =
-                "margin-top:1.25rem; padding:1rem; border-radius:14px; border:1px solid rgba(128,128,128,0.22);";
 
             groupWrapper.innerHTML = `
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; padding-bottom:0.75rem; border-bottom:1px solid rgba(128,128,128,0.15);">
+                <div class="transaction-month-heading">
                     <div>
-                        <strong style="font-size:1.05rem;">📅 ${monthTitle}</strong>
-                        <div style="font-size:0.85rem; opacity:0.8; margin-top:2px;">
-                            Allowance: <strong>${allowanceNames}</strong>
-                        </div>
+                        <strong class="transaction-month-title">${monthTitle}</strong>
+                        <p class="transaction-month-allowance">Allowance: ${escapeHtml(allowanceNames)}</p>
                     </div>
                     ${statusBadge}
                 </div>
-                <div class="group-items" style="display:flex; flex-direction:column; gap:0.6rem; margin-top:0.75rem;"></div>
+                <div class="group-items transaction-month-items"></div>
             `;
 
             const itemsContainer = groupWrapper.querySelector(".group-items");
@@ -650,29 +651,30 @@
             txs.forEach((tx) => {
                 const isIncome = tx.type === "Allowance";
                 const isCancelled = tx.type === "Expenses" && tx.status === "cancelled";
-                const amountColor = isIncome ? "#188038" : tx.type === "Savings" ? "#1a73e8" : "#d93025";
                 const sign = isIncome ? "+" : "-";
 
                 const item = document.createElement("div");
-                item.style.cssText =
-                    "display:flex; justify-content:space-between; align-items:center; padding:0.7rem 0.85rem; border-radius:10px; background:rgba(128,128,128,0.05); gap:1rem;";
+                item.className = `transaction-entry${isIncome ? " is-income" : " is-expense"}${isCancelled ? " is-cancelled" : ""}`;
 
                 item.innerHTML = `
-                    <div>
-                        <strong style="display:block; font-size:0.95rem;">${tx.name}</strong>
-                        <small style="opacity:0.75;">
-                            ${tx.type} · 📁 ${tx.category} · ${tx.date}${tx.cycle ? ` · ${tx.cycle} allowance until ${tx.cycleEndDate}` : ""}
-                            ${tx.note ? `· 📝 ${tx.note}` : ""}
-                            ${isCancelled ? " · Cancelled" : ""}
-                        </small>
+                    <span class="transaction-entry-icon" aria-hidden="true">${isIncome ? "↓" : "↑"}</span>
+                    <div class="transaction-entry-copy">
+                        <div class="transaction-entry-title">
+                            <strong>${escapeHtml(tx.name || "Transaction")}</strong>
+                            ${isCancelled ? `<span class="transaction-cancelled-badge">Cancelled</span>` : ""}
+                        </div>
+                        <div class="transaction-entry-meta">
+                            <span>${escapeHtml(tx.category || tx.type)}</span>
+                            <time datetime="${escapeHtml(tx.date || "")}">${escapeHtml(tx.date || "")}</time>
+                            ${tx.cycle ? `<span>${escapeHtml(tx.cycle)} allowance until ${escapeHtml(tx.cycleEndDate || "")}</span>` : ""}
+                        </div>
+                        ${tx.note ? `<p class="transaction-entry-note">${escapeHtml(tx.note)}</p>` : ""}
                     </div>
-                    <div style="display:flex; align-items:center; gap:0.85rem;">
-                        <strong style="color:${amountColor}; font-size:0.95rem;${isCancelled ? " text-decoration:line-through; opacity:0.6;" : ""}">
-                            ${sign}₱${Number(tx.amount).toFixed(2)}
-                        </strong>
+                    <div class="transaction-entry-actions">
+                        <strong class="transaction-entry-amount">${sign}${formatCurrency(Number(tx.amount || 0))}</strong>
                         ${tx.type === "Expenses"
-                            ? `<button type="button" class="cancel-expense-btn" style="background:none; border:none; color:${isCancelled ? "#188038" : "#d93025"}; cursor:pointer; font-weight:600; font-size:0.85rem;">${isCancelled ? "Restore" : "Cancel"}</button>`
-                            : `<button type="button" class="delete-tx-btn" style="background:none; border:none; color:#d93025; cursor:pointer; font-weight:600; font-size:0.85rem;">Delete</button>`}
+                            ? `<button type="button" class="cancel-expense-btn">${isCancelled ? "Restore" : "Cancel"}</button>`
+                            : `<button type="button" class="delete-tx-btn">Delete</button>`}
                     </div>
                 `;
 
