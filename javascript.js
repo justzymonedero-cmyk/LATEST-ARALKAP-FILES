@@ -237,6 +237,7 @@ if (sidebarToggle) {
   const mobileMenuButton = document.querySelector(".dashboard-mobile-menu");
   let lockedPageScrollY = 0;
   let savedBodyScrollStyles = null;
+  let savedRootScrollStyles = null;
 
   function setMobileScrollLock(locked) {
     if (locked && mobileView.matches && !savedBodyScrollStyles) {
@@ -249,6 +250,12 @@ if (sidebarToggle) {
         width: document.body.style.width,
         overflow: document.body.style.overflow,
       };
+      savedRootScrollStyles = {
+        overflow: document.documentElement.style.overflow,
+        overscrollBehavior: document.documentElement.style.overscrollBehavior,
+      };
+      document.documentElement.style.overflow = "hidden";
+      document.documentElement.style.overscrollBehavior = "none";
       document.body.style.position = "fixed";
       document.body.style.top = `-${lockedPageScrollY}px`;
       document.body.style.left = "0";
@@ -257,7 +264,9 @@ if (sidebarToggle) {
       document.body.style.overflow = "hidden";
     } else if (!locked && savedBodyScrollStyles) {
       Object.assign(document.body.style, savedBodyScrollStyles);
+      Object.assign(document.documentElement.style, savedRootScrollStyles);
       savedBodyScrollStyles = null;
+      savedRootScrollStyles = null;
       window.scrollTo(0, lockedPageScrollY);
     }
   }
