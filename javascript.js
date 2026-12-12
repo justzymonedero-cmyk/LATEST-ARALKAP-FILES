@@ -238,6 +238,7 @@ if (sidebarToggle) {
   let lockedPageScrollY = 0;
   let savedBodyScrollStyles = null;
   let savedRootScrollStyles = null;
+  let ignoreBrandClickUntil = 0;
 
   function setMobileScrollLock(locked) {
     if (locked && mobileView.matches && !savedBodyScrollStyles) {
@@ -304,19 +305,16 @@ if (sidebarToggle) {
     updateSidebarButtons();
   });
 
-  mobileView.addEventListener("change", () => {
-    if (!mobileView.matches) {
-      setMobileScrollLock(false);
-    } else {
-      sidebarToggle.checked = false;
-      setMobileScrollLock(false);
-      updateSidebarButtons();
-    }
-  });
+  mobileView.addEventListener("change", syncSidebar);
 
   sidebarButtons.forEach((button) => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
       const isOpening = !sidebarToggle.checked;
+      if (isOpening && mobileView.matches) {
+        ignoreBrandClickUntil = Date.now() + 350;
+      }
       sidebarToggle.checked = isOpening;
       sidebarToggle.dispatchEvent(new Event("change", { bubbles: true }));
 
@@ -331,7 +329,15 @@ if (sidebarToggle) {
   });
 
   sidebar?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
+    link.addEventListener("click", (event) => {
+      if (
+        mobileView.matches &&
+        Date.now() < ignoreBrandClickUntil &&
+        link.matches(".dashboard-brand, .brand a")
+      ) {
+        event.preventDefault();
+        return;
+      }
       if (mobileView.matches && sidebarToggle.checked) {
         sidebarToggle.checked = false;
         sidebarToggle.dispatchEvent(new Event("change", { bubbles: true }));
@@ -346,9 +352,9 @@ if (sidebarToggle) {
       mobileMenuButton?.focus();
     }
   });
-
-  mobileView.addEventListener("change", syncSidebar);
 }
+
+
 
 function initializeAuthenticationViews() {
   const authPage = document.querySelector(".auth-page");
@@ -750,6 +756,7 @@ document.addEventListener("click", async (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
 
+  
     const confirmed = await window.askConfirmation({
         title: "Log out of AralKap?",
         message: "You will be signed out of your student space on this device.",
