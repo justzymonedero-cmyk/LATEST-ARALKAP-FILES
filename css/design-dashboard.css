@@ -2285,7 +2285,8 @@ body.app-page[data-theme="dark"] .notification-category--maintenance {
     padding: 10px 12px;
   }
 
-  body.app-page:not(.dashboard-page) .sidebar-toggle:checked ~ .sidebar .sidebar-collapse-button {
+  body.app-page:not(.dashboard-page) .sidebar-toggle:checked ~ .sidebar .sidebar-collapse-button,
+  body.dashboard-page.app-page .sidebar-toggle:checked ~ .dashboard-sidebar .sidebar-collapse-button {
     left: auto;
     right: 12px;
     transform: none;
