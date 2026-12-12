@@ -625,6 +625,28 @@ body.dashboard-page.app-page:not([data-theme="dark"]) .sidebar {
   font-size: 10px;
 }
 
+.dashboard-todo-status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.dashboard-todo-status-pill.is-complete {
+  background: rgba(34, 137, 89, .12);
+  color: #16804F;
+}
+
+.dashboard-todo-status-pill.is-missing {
+  background: rgba(171, 52, 52, .12);
+  color: #AB3434;
+}
+
 .dashboard-completed-label,
 .dashboard-transaction-amount.is-income {
   color: var(--primary);

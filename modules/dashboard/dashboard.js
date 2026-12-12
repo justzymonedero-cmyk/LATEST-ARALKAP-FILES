@@ -256,8 +256,17 @@ function renderTodoRow(task) {
   if (task.description) copy.append(createElement("p", "", task.description));
   const labels = createElement("div", "dashboard-task-labels");
   labels.append(priorityBadge(task.priority));
-  if (task.dueTime) labels.append(createElement("span", "dashboard-due-label", `Due ${formatTime(task.dueTime)}`));
-  else labels.append(createElement("span", "dashboard-due-label", task.category || "Task"));
+  if (task.dueDate) {
+    labels.append(createElement("span", "dashboard-due-label", `Due ${formatDueDate(task.dueDate)}`));
+  }
+  if (task.dueTime) labels.append(createElement("span", "dashboard-due-label", formatTime(task.dueTime)));
+  if (task.category) labels.append(createElement("span", "dashboard-due-label", task.category));
+  const isMissing = !isCompleted(task) && Boolean(task.dueDate) && task.dueDate < today;
+  labels.append(createElement(
+    "span",
+    `dashboard-todo-status-pill ${isCompleted(task) ? "is-complete" : isMissing ? "is-missing" : ""}`,
+    isCompleted(task) ? "Completed" : isMissing ? "Missing" : "To Do",
+  ));
   row.append(checkbox, copy, labels);
   return row;
 }
@@ -403,6 +412,13 @@ function formatTime(timeString) {
   if (!Number.isInteger(hour) || !Number.isInteger(minute)) return timeString;
   return new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" })
     .format(new Date(2000, 0, 1, hour, minute));
+}
+
+function formatDueDate(dateString) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateString);
+  if (!match) return dateString;
+  const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(date);
 }
 
 function formatTimestamp(timestamp) {
