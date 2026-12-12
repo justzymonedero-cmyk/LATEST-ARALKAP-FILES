@@ -8492,25 +8492,37 @@ body.app-page[data-theme="dark"] .task-page .task-list-status.is-missed {
     opacity: 1 !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+    display: flex !important;
+    flex-direction: column !important;
     height: 100vh !important;
     height: 100dvh !important;
     max-height: 100dvh !important;
     overflow-x: hidden !important;
-    overflow-y: scroll !important;
+    overflow-y: hidden !important;
+  }
+
+  body.app-page .sidebar .brand {
+    flex: 0 0 auto;
+  }
+
+  body.app-page .sidebar .sidebar-nav {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-y;
   }
 
   body.app-page .sidebar-nav {
-    flex: 0 0 auto;
-    min-height: 0;
-    overflow: visible !important;
+    flex-wrap: nowrap;
   }
 
   body.app-page .sidebar-footer {
     flex: 0 0 auto;
     margin-top: 10px !important;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
   }
 
   body.app-page[data-theme="dark"] .sidebar,
