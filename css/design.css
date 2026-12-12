@@ -8539,5 +8539,20 @@ body.app-page[data-theme="dark"] .task-page .task-list-status.is-missed {
     background: #0B1428 !important;
   }
 }
+@media (max-width: 768px) {
+  .main-content {
+    padding-top: 60px; /* Adjust based on your button's height */
+  }
+}
+
+
+@media (max-width: 768px) {
+  .sidebar-collapse-button {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 1000;
+  }
+}
 
 /*END*/
