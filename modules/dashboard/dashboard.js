@@ -178,18 +178,30 @@ async function loadAccountDetails() {
 }
 
 function renderTodo() {
-  const todaysTasks = dashboardTasks.filter((task) => task.dueDate === today);
-  const completed = todaysTasks.filter(isCompleted).length;
-  const percentage = todaysTasks.length
-    ? Math.round((completed / todaysTasks.length) * 100)
+  const orderedTasks = [...dashboardTasks].sort((first, second) => {
+    const dateOrder = String(first.dueDate || "9999-12-31").localeCompare(
+      String(second.dueDate || "9999-12-31"),
+    );
+    if (dateOrder) return dateOrder;
+
+    const timeOrder = String(first.dueTime || "23:59").localeCompare(
+      String(second.dueTime || "23:59"),
+    );
+    if (timeOrder) return timeOrder;
+
+    return String(first.title || "").localeCompare(String(second.title || ""));
+  });
+  const completed = orderedTasks.filter(isCompleted).length;
+  const percentage = orderedTasks.length
+    ? Math.round((completed / orderedTasks.length) * 100)
     : 0;
   if (elements.todoLabel) {
-    elements.todoLabel.textContent = todaysTasks.length
-      ? `${completed} of ${todaysTasks.length} tasks completed`
-      : "A clear day starts with a plan";
+    elements.todoLabel.textContent = orderedTasks.length
+      ? `${completed} of ${orderedTasks.length} tasks completed`
+      : "Add a task to build your plan";
   }
   if (elements.todoCount) {
-    elements.todoCount.textContent = todaysTasks.length ? `${percentage}%` : "";
+    elements.todoCount.textContent = orderedTasks.length ? `${percentage}%` : "";
   }
   if (elements.todoBar) {
     elements.todoBar.style.width = `${percentage}%`;
@@ -198,11 +210,11 @@ function renderTodo() {
 
   if (!elements.todo) return;
 
-  if (!todaysTasks.length) {
+  if (!orderedTasks.length) {
     elements.todo.replaceChildren(
       emptyState(
-        "No to-dos for today",
-        "Add a task due today and it will appear here automatically.",
+        "No tasks yet",
+        "Add a task and it will appear here automatically.",
         "Create a to-do",
         "Pages/tasks.html?create=todo",
       ),
@@ -210,7 +222,7 @@ function renderTodo() {
     return;
   }
 
-  elements.todo.replaceChildren(...todaysTasks.map(renderTodoRow));
+  elements.todo.replaceChildren(...orderedTasks.map(renderTodoRow));
 }
 
 function renderTodoRow(task) {

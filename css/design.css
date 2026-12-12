@@ -8447,4 +8447,19 @@ body.app-page[data-theme="dark"] .task-page .task-list-status.is-missed {
   }
 }
 
+.dashboard-page #dashboard-todo-list {
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 5px;
+  scrollbar-color: rgba(14, 54, 124, .35) transparent;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 700px) {
+  .dashboard-page #dashboard-todo-list {
+    max-height: 280px;
+  }
+}
+
 /*END*/
