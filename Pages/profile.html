@@ -322,15 +322,16 @@
 
     function applyAvatar(avatarId = currentProfile.avatarId) {
         const fallback = "../Icons/profile_icon_default.webp";
-        const avatarURL = getProfileAvatarUrl(avatarId);
+        const presetAvatarURL = getProfileAvatarUrl(avatarId);
+        const avatarURL = presetAvatarURL || currentProfile.photoURL || currentUser?.photoURL || fallback;
         document.querySelectorAll("[data-user-avatar]").forEach((image) => {
             image.onerror = () => {
                 image.onerror = null;
                 image.src = fallback;
             };
-            image.src = avatarURL || fallback;
+            image.src = avatarURL;
         });
-        renderAvatarOptions(avatarURL ? avatarId : null);
+        renderAvatarOptions(presetAvatarURL ? avatarId : null);
     }
 
     async function loadProfile() {
